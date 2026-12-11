@@ -24,6 +24,7 @@
   });
   const options = {
     ethanol: {title:'Éthanol et distillerie',desc:'Découvrez des usines de procédé intégrées et des sections technologiques individuelles.',items:['Fermentation et distillation','Déshydratation sur tamis moléculaire','Évaporation et séchage','Ingénierie des procédés et EPC']},
+    evaporation: {title:'Évaporation et séchoirs',desc:'Concentrez la vinasse et les effluents, récupérez des condensats propres et séchez les solides.',items:['Évaporateurs à multiples effets','Évaporation MVR et TVR','Sécheurs à film mince agité et par atomisation','Polissage des condensats et ZLD']},
     cbg: {title:'Biogaz et biométhane',desc:'Parlez des intrants, de la production de biogaz, de l\'épuration et du périmètre de votre projet de biométhane.',items:['Préparation des intrants organiques','Digestion anaérobie','Épuration du biogaz','Compression et stockage du biométhane']},
     co2: {title:'Récupération du CO₂',desc:'Étudiez les options de récupération, de purification et de stockage du gaz de fermentation.',items:['Captage du gaz de fermentation','Lavage et purification du gaz','Liquéfaction','Stockage et manutention']},
     equipment: {title:'Équipements industriels',desc:'Trouvez des équipements de procédé fabriqués et des ensembles modulaires.',items:['Skids de procédé modulaires','Échangeurs de chaleur','Réservoirs de procédé','Ingénierie de détail']}

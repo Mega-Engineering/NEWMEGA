@@ -208,7 +208,7 @@ ol.steps li.mx-in::before{animation:mxPop .6s cubic-bezier(.2,.9,.3,1.4)}
 /* =====================================================================
    Homepage video hero
    ===================================================================== */
-.mx-hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#0c1720 url('/NEWMEGA/assets/hero-poster-hd.jpg') center/cover}
+.mx-hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#0c1720 url('/NEWMEGA/assets/hero-poster-v3.jpg') center/cover}
 .mx-hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
 .mx-hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,12,18,.55) 0%,rgba(6,12,18,.15) 30%,rgba(6,12,18,.35) 60%,rgba(6,12,18,.82) 100%),linear-gradient(90deg,rgba(6,12,18,.55) 0%,rgba(6,12,18,0) 65%)}
 .mx-hero-inner{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;padding:140px 20px 34px}
@@ -299,7 +299,7 @@ form.mx-form .formmsg{margin:0;font-weight:600;color:#36618E}
 .mx-btn-glass.mx-btn-move::after{animation-delay:1.8s}
 .mx-btn-move:hover .mx-arr,.mx-btn-move:focus-visible .mx-arr{transform:translateX(5px)}
 .mx-btn-move .mx-arr{animation:mxNudge 2.4s ease-in-out infinite}
-@keyframes mxSweep{0%,55%{left:-60%}85%,100%{left:130%}}
+@keyframes mxSweep{0%,55%{transform:translateX(0) skewX(-18deg)}85%,100%{transform:translateX(475%) skewX(-18deg)}}
 @keyframes mxNudge{0%,70%,100%{transform:translateX(0)}82%{transform:translateX(5px)}}
 @media (prefers-reduced-motion:reduce){.mx-btn-move::after,.mx-btn-move .mx-arr{animation:none}}
 /* project slider */
@@ -875,7 +875,7 @@ html[dir="rtl"] .fe-node:not(.fe-end)::before{right:auto;left:-27px;border-left:
 html[dir="rtl"] .fe-tech-card h3,html[dir="rtl"] .fe-node small{direction:ltr;unicode-bidi:isolate}
 html[dir="rtl"] .fe-tech-card h3{text-align:right}
 
-@media (max-width:700px){.mx-hero{background-image:url('/NEWMEGA/assets/hero-poster-hd-m.jpg')}}
+@media (max-width:700px){.mx-hero{background-image:url('/NEWMEGA/assets/hero-poster-v3-m.jpg')}}
 /* article cover images that carry text: show the whole picture */
 body .hero-art.mx-poster[style*="--hero-img"]{background-size:contain!important;background-color:#fff!important;aspect-ratio:16/9;height:auto!important}
 .vd-seo{padding:56px 0;background:#f5f8fb}
@@ -1073,3 +1073,24 @@ html[dir="rtl"] .br-eqx .br-eq button:hover{transform:translateX(-4px)}
 .fe-sec.fe-proj .fe-lede,.fe-sec.fe-proj .fe-cap span{color:#d8e6f2!important}
 .cs-body{align-items:start}
 html[dir="rtl"] .cs-facts b,html[dir="rtl"] .ev-stats b{unicode-bidi:plaintext}
+
+/* round 27: feedstocks, footer contact table, six milestones */
+.mx-feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 26px}
+.mx-feed-g{background:#fff;border:1px solid #dfe8f0;border-top:4px solid #36618E;border-radius:14px;padding:14px 16px}
+.mx-feed-st{border-top-color:#90A840}
+.mx-feed-g h3{font:700 1rem Barlow,"Source Sans 3",sans-serif;color:#17304b;margin:0 0 10px}
+.mx-feed-g ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.mx-feed-g li{background:#eef4f9;border:1px solid #dbe6f0;border-radius:999px;padding:4px 11px;font-size:.86rem;font-weight:600;color:#2d4a66}
+.mx-feed-st li{background:#f3f8e6;border-color:#e0ebc6;color:#4d6a12}
+@media (max-width:700px){.mx-feed{grid-template-columns:minmax(0,1fr)}}
+.mx-gt{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.45}
+.mx-gt th,.mx-gt td{padding:7px 0;vertical-align:top;border-bottom:1px solid rgba(127,140,160,.28);text-align:left}
+.mx-gt th{font-weight:700;white-space:nowrap;padding-right:14px;opacity:.85;width:1%}
+.mx-gt tr:last-child th,.mx-gt tr:last-child td{border-bottom:0}
+.mx-gt a{overflow-wrap:anywhere}
+html[dir="rtl"] .mx-gt th,html[dir="rtl"] .mx-gt td{text-align:right}
+html[dir="rtl"] .mx-gt th{padding-right:0;padding-left:14px}
+@media (max-width:420px){.mx-gt th,.mx-gt td{display:block;width:auto;padding:2px 0}.mx-gt th{padding-top:8px;white-space:normal}.mx-gt td{padding-bottom:8px}}
+@media (min-width:1001px){.mx-tl{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}}
+.mx-tl li:nth-child(6) .mx-tl-dot{border-color:#3d6d1d;transition-delay:2.5s}
+.mx-tl li:nth-child(6) .mx-tl-dot .mx-ico{color:#3d6d1d}

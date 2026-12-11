@@ -24,6 +24,7 @@
   });
   const options = {
     ethanol: {title:'Etanol y destilería',desc:'Descubra plantas de proceso integradas y secciones tecnológicas individuales.',items:['Fermentación y destilación','Deshidratación con tamiz molecular','Evaporación y secado','Ingeniería de procesos y EPC']},
+    evaporation: {title:'Evaporación y secadores',desc:'Concentre vinaza y efluentes, recupere condensado limpio y seque los sólidos.',items:['Evaporadores de múltiple efecto','Evaporación MVR y TVR','Secadores de película fina agitada y por atomización','Pulido de condensado y ZLD']},
     cbg: {title:'Biogás y GNC renovable',desc:'Hable de materia prima, generación de biogás, purificación y alcance del proyecto de GNC renovable.',items:['Preparación de la materia orgánica','Digestión anaeróbica','Purificación del biogás','Compresión y almacenamiento de GNC renovable']},
     co2: {title:'Recuperación de CO₂',desc:'Revise opciones de recuperación, purificación y almacenamiento del gas de fermentación.',items:['Captación del gas de fermentación','Lavado y purificación del gas','Licuefacción','Almacenamiento y manipulación']},
     equipment: {title:'Equipos industriales',desc:'Encuentre equipos de proceso fabricados y paquetes modulares de ingeniería.',items:['Skids de proceso modulares','Intercambiadores de calor','Recipientes de proceso','Ingeniería de detalle']}

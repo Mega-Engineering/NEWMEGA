@@ -22,7 +22,7 @@ NOTE = {'es': 'Esta página está disponible actualmente solo en inglés.',
         'pt': 'Esta página está disponível atualmente apenas em inglês.',
         'ru': 'Эта страница пока доступна только на английском языке.',
         'ar': 'هذه الصفحة متاحة حالياً باللغة الإنجليزية فقط.'}
-AR_FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&amp;display=swap"/>'
+AR_FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&amp;display=optional"/>'
 # small built-in flag drawings (emoji flags do not show on Windows)
 FLAGS = {
  'en': '<svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="fgb"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="fgb2"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#fgb)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#fgb2)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg>',
@@ -34,7 +34,7 @@ FLAGS = {
 }
 SKIP_DIRS = {'.git', '.github', 'content', 'scripts', 'assets', 'media', 'i18n', 'admin', 'category'} | set(LANGS)
 MOTION = (f'<link rel="stylesheet" href="{BASE}assets/mega-motion.css"/>', f'<script defer src="{BASE}assets/mega-motion.js"></script>')
-RU_FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;600;700&amp;display=swap"/>'
+RU_FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;600;700&amp;display=optional"/>'
 
 CONTACT_BLOCK = ('<div class="mx-contact">'
   '<div><h4>Corporate Office</h4><address>Speciality Business Center, A204<br/>Baner - Balewadi Rd, Balewadi<br/>Pune, Maharashtra 411045<br/>India</address>'

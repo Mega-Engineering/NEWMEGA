@@ -24,6 +24,7 @@
   });
   const options = {
     ethanol: {title:'الإيثانول ومعامل التقطير',desc:'استكشف محطات المعالجة المتكاملة وأقسام التقنية المنفردة.',items:['التخمير والتقطير','التجفيف بالمناخل الجزيئية','التبخير والتجفيف','هندسة العمليات وEPC']},
+    evaporation: {title:'التبخير والمجففات',desc:'تركيز مخلفات التقطير والنفايات السائلة، واسترداد متكثف نظيف، وتجفيف المواد الصلبة.',items:['مبخرات متعددة التأثير','تبخير MVR وTVR','مجففات الغشاء الرقيق المقلّب والمجففات بالرذاذ','تنقية المتكثف وZLD']},
     cbg: {title:'الغاز الحيوي والغاز الحيوي المضغوط',desc:'Discuss feedstock, biogas generation, purification and CBG project scope.',items:['Organic feedstock preparation','الهضم اللاهوائي','Biogas purification','CBG compression and storage']},
     co2: {title:'استرجاع CO₂',desc:'Review recovery, purification and storage options for fermentation gas.',items:['Fermentation gas collection','Gas washing and purification','التسييل','Storage and handling']},
     equipment: {title:'Industrial Equipment',desc:'Find fabricated process equipment and modular engineered packages.',items:['وحدات المعالجة المعيارية','Heat exchangers','Process vessels','الهندسة التفصيلية']}

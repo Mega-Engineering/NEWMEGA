@@ -1214,3 +1214,14 @@ html[dir="rtl"] .ab2-hero::after{background:linear-gradient(270deg,rgba(10,28,46
 @media (max-width:1000px){.ab2-who,.ab2-people,.ab2-infra{grid-template-columns:minmax(0,1fr);gap:28px}.ab2-leads{grid-template-columns:minmax(0,1fr)}.ab2-certs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:700px){.ab2-vm{grid-template-columns:minmax(0,1fr)}.ab2-vgrid{grid-template-columns:minmax(0,1fr)}.ab2-vimg{min-height:0;aspect-ratio:16/9}.ab2-hero-in{padding:100px 16px 46px}.ab2-wrap{padding:0 16px}.ab2-lead{grid-template-columns:120px minmax(0,1fr)}.ab2-lead-ph img{min-height:0}.ab2-team{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:420px){.ab2-certs{grid-template-columns:minmax(0,1fr)}.ab2-lead{grid-template-columns:minmax(0,1fr)}.ab2-lead-ph{aspect-ratio:4/3}}
+/* round 34: real team and award photos on About Us */
+.ab2-pgal .ab2-pg1 img{object-position:50% 30%}
+.ab2-awards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
+.ab2-awards figure{margin:0;background:#fff;border:1px solid rgba(15,47,77,.1);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(15,47,77,.35)}
+.ab2-awards img{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;object-position:50% 40%}
+.ab2-awards figcaption{padding:14px 18px;font-weight:600;font-size:.95rem;color:#0f2f4d;line-height:1.4}
+.ab2 .ab2-sub + .ab2-awards{margin-top:4px}
+#certifications .ab2-sub{margin-top:44px}
+@media (max-width:900px){.ab2-awards{grid-template-columns:repeat(2,minmax(0,1fr))}.ab2-awards figure:last-child{grid-column:1/-1}}
+@media (max-width:560px){.ab2-awards{grid-template-columns:1fr}.ab2-awards figure:last-child{grid-column:auto}}
+.ab2-awards figcaption{background:#fff}

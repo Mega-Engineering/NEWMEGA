@@ -1289,3 +1289,7 @@ html[dir="rtl"] .ab2-hero::after{background:linear-gradient(270deg,rgba(10,28,46
 .mega-cards>.mega-card .mega-card-body{flex:1 1 auto;display:flex;flex-direction:column}
 .mega-cards>.mega-card .mega-card-body .read{margin-top:auto;padding-top:12px}
 .mega-cards>.mega-card[hidden]{display:none!important}
+/* round 38: aerial factory photo as About Us background */
+.ab2-hero-bg img[src*="p-yedeshwari-aerial"]{object-position:50% 62%}
+.ab2-hero::after{background:linear-gradient(90deg,rgba(10,28,46,.86) 0%,rgba(10,28,46,.55) 42%,rgba(10,28,46,.12) 100%),linear-gradient(0deg,rgba(10,28,46,.55),transparent 38%)}
+@media (max-width:700px){.ab2-hero::after{background:linear-gradient(0deg,rgba(10,28,46,.9) 0%,rgba(10,28,46,.6) 55%,rgba(10,28,46,.25) 100%)}}

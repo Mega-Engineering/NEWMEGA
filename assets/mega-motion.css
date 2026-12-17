@@ -1279,3 +1279,13 @@ html[dir="rtl"] .ab2-hero::after{background:linear-gradient(270deg,rgba(10,28,46
 }
 .mx-tiles>.fe-gal-item{grid-row:auto!important;grid-column:auto!important}
 @media (max-width:600px){.fe-gal.mx-mosaic figcaption span,.fe-gal.mx-trio figcaption span{display:none}.fe-gal.mx-mosaic figcaption b,.fe-gal.mx-trio figcaption b{font-size:.88rem}}
+/* round 37: whole-image slider, critical equipment photo, even directory cards */
+.mx-slide a{position:relative;overflow:hidden;background:#0f2235;isolation:isolate}
+.mx-slide a::before{content:"";position:absolute;inset:-30px;background:var(--bg) center/cover no-repeat;filter:blur(24px) brightness(.62) saturate(1.1);transform:scale(1.08);z-index:-1}
+.mx-slide img{position:relative;object-fit:contain;background:transparent}
+.mega-photo img[src*="p-heat-exchanger"]{height:auto;aspect-ratio:1232/640;object-fit:cover;object-position:50% 50%}
+#mega-technology-directory .mega-card,#mega-business-lines .mega-card,.mega-cards>.mega-card{display:flex;flex-direction:column}
+.mega-cards>.mega-card>img{flex:0 0 auto}
+.mega-cards>.mega-card .mega-card-body{flex:1 1 auto;display:flex;flex-direction:column}
+.mega-cards>.mega-card .mega-card-body .read{margin-top:auto;padding-top:12px}
+.mega-cards>.mega-card[hidden]{display:none!important}

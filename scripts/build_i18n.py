@@ -66,7 +66,7 @@ NAV_HTML = (
  f'<li class="mx-item mx-has mx-mega"><a class="mx-link" href="{B_}business-lines/">Business Lines</a><button class="mx-sub" type="button" aria-expanded="false" aria-label="Business Lines menu"></button>'
  '<div class="mx-drop"><div class="mx-cols">'
  '<div><p class="mx-h">Distillery &amp; Ethanol</p><ul>' + _l('fuel-ethanol/', 'Fuel Ethanol Plants') + _l('craft-brewery-plants/', 'Craft Brewery Plants') + '</ul></div>'
- '<div><p class="mx-h">CO₂ &amp; Biogas</p><ul>' + _l('co2-recovery-plants/', 'CO₂ Recovery Plants') + _l('bio-cng-biogas-plant-epc-mega-engineering/', 'Biogas &amp; Bio-CNG') + _l('cbg-technology-partnership-oekobit/', 'CBG Plants · OEKOBIT Partnership') + '</ul></div>'
+ '<div><p class="mx-h">CO₂ &amp; Biogas</p><ul>' + _l('co2-recovery-plants/', 'CO₂ Recovery Plants') + _l('cbg-technology-partnership-oekobit/', 'CBG Plants') + '</ul></div>'
  '<div><p class="mx-h">Evaporation &amp; ZLD</p><ul>' + _l('evaporation-dryer/', 'Evaporation &amp; Dryers') + _l('vinasse-dryer-manufacturer-from-india/', 'Vinasse Spray Dryer') + _l('zero-liquid-discharge-system/', 'Zero Liquid Discharge') + '</ul></div>'
  '<div><p class="mx-h">Equipment &amp; Skids</p><ul>' + _l('modular-process-skid/', 'Modular Process Skids') + _l('critical-process-equipment/', 'Critical Process Equipment') + '</ul></div>'
  '<div><p class="mx-h">Services</p><ul>' + _l('engineering-services/', 'Engineering Services') + _l('project-management-services/', 'Project Management Services') + _l('industries/', 'Industries We Serve') + _l('business-lines/', 'All Business Lines →') + '</ul></div>'
@@ -230,6 +230,8 @@ def partial_page(html, lang):
         html = html.replace('</head>', '<meta name="robots" content="noindex,follow"/></head>', 1)
     return html
 
+HIDDEN = {'bio-cng-biogas-plant-epc-mega-engineering'}
+
 def main():
     i18n = ROOT / 'i18n'
     full = set(json.loads((i18n / 'pages.json').read_text(encoding='utf-8')))
@@ -270,6 +272,18 @@ def main():
             extra = ''.join(f'<url><loc>{base}{l}/{(s + "/") if s else ""}</loc></url>\n' for l in LANGS[1:] for s in sorted(full))
             x = re.sub(r'<url><loc>[^<]*/(?:es|fr|pt|ru|ar)/[^<]*</loc></url>\n', '', x)
             sm.write_text(x.replace('</urlset>', extra + '</urlset>'), encoding='utf-8')
+    # hidden pages: still reachable by their old address, but out of menus, search results and sitemaps
+    for slug in HIDDEN:
+        for l in LANGS:
+            f = (ROOT / slug / 'index.html') if l == 'en' else (ROOT / l / slug / 'index.html')
+            if f.exists():
+                h = f.read_text(encoding='utf-8')
+                h = re.sub(r'<meta name="robots" content="[^"]*"\s*/?>', '', h)
+                f.write_text(h.replace('</head>', '<meta name="robots" content="noindex,follow"/></head>', 1), encoding='utf-8')
+        for name in ('sitemap-preview.xml', 'sitemap-production.xml'):
+            sm = ROOT / name
+            if sm.exists():
+                sm.write_text(re.sub(r'<url><loc>[^<]*/' + re.escape(slug) + r'/</loc></url>\n', '', sm.read_text(encoding='utf-8')), encoding='utf-8')
     print('Languages built for', len(published), 'pages (' + str(len(full)) + ' fully translated). Untranslated strings:', report)
 
 if __name__ == '__main__':

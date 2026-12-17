@@ -1225,3 +1225,57 @@ html[dir="rtl"] .ab2-hero::after{background:linear-gradient(270deg,rgba(10,28,46
 @media (max-width:900px){.ab2-awards{grid-template-columns:repeat(2,minmax(0,1fr))}.ab2-awards figure:last-child{grid-column:1/-1}}
 @media (max-width:560px){.ab2-awards{grid-template-columns:1fr}.ab2-awards figure:last-child{grid-column:auto}}
 .ab2-awards figcaption{background:#fff}
+/* round 36: real project photos, orientation-aware collages */
+.mx-collage{display:block;column-gap:14px;margin:6px 0 26px}
+.mx-collage.mx-c2{column-count:2}.mx-collage.mx-c3{column-count:3}.mx-collage.mx-c4{column-count:4}
+.mx-collage>figure.fe-gal-item{display:block;break-inside:avoid;margin:0 0 14px;grid-row:auto!important;grid-column:auto!important}
+.mx-collage>figure.fe-gal-item img{height:auto;aspect-ratio:auto;object-fit:contain}
+.mx-collage.mx-c4 figcaption b{font-size:.9rem}
+@media (max-width:1000px){.mx-collage.mx-c4{column-count:3}}
+@media (max-width:760px){.mx-collage.mx-c3,.mx-collage.mx-c4{column-count:2}.mx-collage.mx-c2{column-count:2}}
+@media (max-width:420px){.mx-collage.mx-c2{column-count:1}}
+.br-photo-tall.is-land{max-width:none;width:100%;align-self:center}
+.cs-gal img{aspect-ratio:auto;height:auto;max-height:520px;object-fit:cover;object-position:50% 40%}
+.cs-gal img.is-pt{max-height:560px}
+.cs-body.cs-nogal{grid-template-columns:minmax(0,1fr)}
+.cs-body.cs-nogal .cs-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:700px){.cs-body.cs-nogal .cs-steps{grid-template-columns:1fr}}
+.fe-sol-card .fe-ph img,.fe-adv-card .fe-ph img{object-position:50% 45%}
+@media (min-width:901px){#featured.shots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mega-photo img[src*="p-heat-exchanger"]{object-position:40% 60%}
+/* round 36b: neat mosaics sized to each photo's orientation */
+.fe-gal.mx-mosaic,.fe-gal.mx-trio{display:grid;gap:14px;margin:6px 0 26px}
+.fe-gal.mx-mosaic{grid-template-columns:1fr .9fr 1fr;grid-template-rows:260px 260px}
+.fe-gal.mx-mosaic>.fe-gal-item,.fe-gal.mx-trio>.fe-gal-item{grid-column:auto;grid-row:auto}
+.fe-gal.mx-mosaic>.fe-gal-item:nth-child(1){grid-column:1;grid-row:1/3}
+.fe-gal.mx-mosaic>.fe-gal-item:nth-child(2){grid-column:2;grid-row:1}
+.fe-gal.mx-mosaic>.fe-gal-item:nth-child(3){grid-column:2;grid-row:2}
+.fe-gal.mx-mosaic>.fe-gal-item:nth-child(4){grid-column:3;grid-row:1/3}
+.fe-gal.mx-trio{grid-template-columns:1.25fr 1fr;grid-template-rows:230px 230px}
+.fe-gal.mx-trio>.fe-gal-item:nth-child(1){grid-column:1;grid-row:1}
+.fe-gal.mx-trio>.fe-gal-item:nth-child(2){grid-column:1;grid-row:2}
+.fe-gal.mx-trio>.fe-gal-item:nth-child(3){grid-column:2;grid-row:1/3}
+.fe-gal.mx-mosaic img,.fe-gal.mx-trio img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.mx-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:6px 0 26px}
+.mx-tiles>.fe-gal-item{aspect-ratio:3/4}
+.mx-tiles img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.mx-tiles figcaption b{font-size:.9rem}
+.cs-gal img,.cs-gal img.is-pt{max-height:300px;height:300px;object-fit:cover;object-position:50% 40%}
+#featured.shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:900px){
+ .fe-gal.mx-mosaic{grid-template-columns:1fr 1fr;grid-template-rows:300px 200px 200px}
+ .fe-gal.mx-mosaic>.fe-gal-item:nth-child(1){grid-column:1;grid-row:1}
+ .fe-gal.mx-mosaic>.fe-gal-item:nth-child(4){grid-column:2;grid-row:1}
+ .fe-gal.mx-mosaic>.fe-gal-item:nth-child(2){grid-column:1/3;grid-row:2}
+ .fe-gal.mx-mosaic>.fe-gal-item:nth-child(3){grid-column:1/3;grid-row:3}
+ .mx-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cs-gal img,.cs-gal img.is-pt{height:240px}
+}
+@media (max-width:600px){
+ .fe-gal.mx-trio{grid-template-columns:1fr 1fr;grid-template-rows:190px 300px}
+ .fe-gal.mx-trio>.fe-gal-item:nth-child(1){grid-column:1/3;grid-row:1}
+ .fe-gal.mx-trio>.fe-gal-item:nth-child(2){grid-column:1;grid-row:2}
+ .fe-gal.mx-trio>.fe-gal-item:nth-child(3){grid-column:2;grid-row:2}
+}
+.mx-tiles>.fe-gal-item{grid-row:auto!important;grid-column:auto!important}
+@media (max-width:600px){.fe-gal.mx-mosaic figcaption span,.fe-gal.mx-trio figcaption span{display:none}.fe-gal.mx-mosaic figcaption b,.fe-gal.mx-trio figcaption b{font-size:.88rem}}

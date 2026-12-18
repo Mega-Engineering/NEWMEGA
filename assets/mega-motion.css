@@ -1303,3 +1303,9 @@ html[dir="rtl"] .ab2-hero::after{background:linear-gradient(270deg,rgba(10,28,46
 .cr-hero .mx-career-art .mx-hex{width:46%}
 .cr-hero + .content .article{padding-top:8px}
 @media (max-width:900px){.cr-hero .mx-career-art{max-width:none;padding:10px 0 8px}.cr-hero .mx-career-art .mx-hex{display:none}.cr-hero .mx-career-art img{max-height:170px}.cr-hero .mx-career-art .mx-cline{left:0;width:100%}}
+/* round 43: openings straight after the careers heading */
+.mx-jobs.mx-jobs-top{margin:0 0 30px}
+.hero.cr-hero{padding:10px 0 4px!important}
+.cr-hero .hero-inner{padding:2px 0 6px}
+.cr-hero .mx-career-art img{max-height:200px}
+@media (max-width:900px){.cr-hero .mx-career-art img{max-height:150px}}

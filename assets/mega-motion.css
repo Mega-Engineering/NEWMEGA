@@ -1293,3 +1293,13 @@ html[dir="rtl"] .ab2-hero::after{background:linear-gradient(270deg,rgba(10,28,46
 .ab2-hero-bg img[src*="p-yedeshwari-aerial"]{object-position:50% 62%}
 .ab2-hero::after{background:linear-gradient(90deg,rgba(10,28,46,.86) 0%,rgba(10,28,46,.55) 42%,rgba(10,28,46,.12) 100%),linear-gradient(0deg,rgba(10,28,46,.55),transparent 38%)}
 @media (max-width:700px){.ab2-hero::after{background:linear-gradient(0deg,rgba(10,28,46,.9) 0%,rgba(10,28,46,.6) 55%,rgba(10,28,46,.25) 100%)}}
+/* round 41: compact careers opening view so "Shape the Future with Us" shows first */
+.hero.cr-hero{padding:18px 0 10px!important;min-height:0!important}
+.cr-hero .hero-inner{gap:28px;align-items:center;padding:6px 0 10px}
+.cr-hero h1{font-size:clamp(2.1rem,4vw,3rem)!important;margin:6px 0 10px!important}
+.cr-hero .lead{font-size:1.05rem;margin:0}
+.cr-hero .mx-career-art{max-width:440px;padding:14px 0 12px 18px}
+.cr-hero .mx-career-art img{max-height:230px;object-fit:cover}
+.cr-hero .mx-career-art .mx-hex{width:46%}
+.cr-hero + .content .article{padding-top:8px}
+@media (max-width:900px){.cr-hero .mx-career-art{max-width:none;padding:10px 0 8px}.cr-hero .mx-career-art .mx-hex{display:none}.cr-hero .mx-career-art img{max-height:170px}.cr-hero .mx-career-art .mx-cline{left:0;width:100%}}

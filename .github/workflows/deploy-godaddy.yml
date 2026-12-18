@@ -1,0 +1,52 @@
+name: Publish live website to GoDaddy (www.mega.tc)
+# Runs after every change on main (including blog articles saved in Pages CMS):
+# builds the site, makes the www.mega.tc copy and uploads only the changed files to GoDaddy by FTP.
+# Needs three repository secrets (Settings > Secrets and variables > Actions):
+#   FTP_SERVER    e.g. ftp.mega.tc  (from GoDaddy cPanel > FTP Accounts)
+#   FTP_USERNAME  the cPanel FTP user
+#   FTP_PASSWORD  its password
+# Optional: FTP_DIR (default ./public_html/)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: godaddy-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install blog generator dependencies
+        run: pip install mistune PyYAML beautifulsoup4
+      - name: Build the site (blog, Title Case, SEO, languages, fresh file links)
+        run: |
+          python scripts/build_blog.py
+          python scripts/titlecase.py
+          python scripts/seo.py
+          python scripts/build_i18n.py
+          python scripts/cachebust.py
+      - name: Make the www.mega.tc copy
+        run: python scripts/make_production.py
+      - name: Skip upload (GoDaddy FTP not set up yet)
+        if: env.FTP_SERVER == ''
+        run: echo "Add the FTP_SERVER, FTP_USERNAME and FTP_PASSWORD secrets to publish to GoDaddy."
+      - name: Upload changed files to GoDaddy
+        if: env.FTP_SERVER != ''
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./production/
+          server-dir: ${{ secrets.FTP_DIR || './public_html/' }}
+          protocol: ftps
+          security: loose

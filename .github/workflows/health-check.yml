@@ -1,0 +1,30 @@
+name: Daily website health check
+# Opens every page, image, PDF, style and script of the website every morning and after every
+# publish. If anything does not load, this run fails and GitHub e-mails the repository owner
+# (Settings > Notifications > Actions must allow e-mails for failed workflows).
+# Checks https://www.mega.tc/ once the repository variable SITE_URL is set to it
+# (Settings > Secrets and variables > Actions > Variables); until then it checks the preview site.
+on:
+  schedule:
+    - cron: '41 2 * * *'   # every day, 08:11 India time
+  workflow_run:
+    workflows: ['Publish live website to GoDaddy (www.mega.tc)', 'Build and publish MEGA website']
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Wait for the new files to go live
+        if: github.event_name == 'workflow_run'
+        run: sleep 90
+      - name: Check every page and file
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://mega-engineering.github.io/NEWMEGA/' }}
+        run: python scripts/health_check.py

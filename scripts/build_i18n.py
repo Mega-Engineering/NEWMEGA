@@ -177,7 +177,7 @@ def decorate(html, slug, lang, published, full=None):
     html = re.sub(r'<div aria-label="Language" class="langs" role="group">.*?</div>', '', html, flags=re.S)
     # company contact details in the footer of the older page templates
     if 'class="mx-contact"' not in html:
-        html = re.sub(r'(<footer class="(?:footer|mega-foot)"[^>]*>\s*<div class="(?:wrap|mega-wrap)">)', lambda m: m.group(1) + CONTACT_BLOCK, html, count=1)
+        html = re.sub(r'(<footer class="(?:footer|mega-foot)"[^>]*>\s*<div class="(?:wrap|mega-wrap)">)', lambda m: m.group(1) + add_whatsapp(CONTACT_BLOCK), html, count=1)
     html = html.replace('</head>', hreflangs(slug, full if full is not None else published) + '</head>', 1)
     if 'mega-motion.css' not in html:
         html = html.replace('</head>', MOTION[0] + '</head>', 1)
@@ -222,7 +222,7 @@ def localize_links(html, lang, published, table):
     return html
 
 def set_canonical(html, lang, slug):
-    c = canon(lang, slug)
+    c = canon(lang, 'our-blogs-2' if slug == 'blog' else slug)  # /blog/ is a copy of /our-blogs-2/
     html = re.sub(r'<link rel="canonical" href="[^"]*"\s*/?>', f'<link rel="canonical" href="{c}"/>', html)
     html = re.sub(r'<link href="[^"]*" rel="canonical"\s*/?>', f'<link rel="canonical" href="{c}"/>', html)
     html = re.sub(r'(<meta [^>]*property="og:url"[^>]*content=")[^"]*', r'\1' + c, html)
@@ -285,7 +285,7 @@ def main():
         sm = ROOT / name
         if sm.exists():
             x = sm.read_text(encoding='utf-8')
-            extra = ''.join(f'<url><loc>{base}{l}/{(s + "/") if s else ""}</loc></url>\n' for l in LANGS[1:] for s in sorted(full))
+            extra = ''.join(f'<url><loc>{base}{l}/{(s + "/") if s else ""}</loc></url>\n' for l in LANGS[1:] for s in sorted(full) if s != 'blog')
             x = re.sub(r'<url><loc>[^<]*/(?:es|fr|pt|ru|ar)/[^<]*</loc></url>\n', '', x)
             sm.write_text(x.replace('</urlset>', extra + '</urlset>'), encoding='utf-8')
     # hidden pages: still reachable by their old address, but out of menus, search results and sitemaps

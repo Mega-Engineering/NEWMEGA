@@ -34,13 +34,24 @@ RewriteCond %{HTTPS} off
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^(.*)$ https://www.mega.tc/$1 [L,R=301]
 # old WordPress addresses
+RewriteRule ^blog/?$ /our-blogs-2/ [L,R=301]
 RewriteRule ^feed/?$ /our-blogs-2/ [L,R=301]
 RewriteRule ^comments/feed/?$ /our-blogs-2/ [L,R=301]
 RewriteRule ^(wp-admin|wp-login\.php)(/.*)?$ / [L,R=301]
 RewriteRule ^beet-molasses-bioethanol/?$ /our-blogs-2/ [L,R=302]
 </IfModule>
 
+# never serve hidden files (deploy state, config) or source folders
+<IfModule mod_rewrite.c>
+RewriteRule (^|/)\.(?!well-known/) - [F,L]
+</IfModule>
+<FilesMatch "(^\.|\.(bak|config|sql|log|sh|py|yml|yaml|md)$)">
+Require all denied
+</FilesMatch>
+
 <IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
 Header always set X-Content-Type-Options "nosniff"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set X-Frame-Options "SAMEORIGIN"

@@ -26,8 +26,13 @@ def read_posts():
  for path in sorted(list((ROOT/'content/posts').glob('*.md'))+list((ROOT/'content/special').glob('*.md'))):
   raw=path.read_text(encoding='utf-8')
   mt=re.match(r'\A---\s*\n(.*?)\n---\s*\n(.*)',raw,re.S)
-  if not mt:continue
-  data=yaml.safe_load(mt.group(1)) or {}
+  if not mt:
+   print('::warning::Skipped',path.name,'- the article settings block is missing');continue
+  try:data=yaml.safe_load(mt.group(1)) or {}
+  except Exception as e:
+   print('::warning::Skipped',path.name,'- the article settings could not be read:',str(e)[:120]);continue
+  if not isinstance(data,dict):
+   print('::warning::Skipped',path.name,'- the article settings are not valid');continue
   if data.get('published') not in [True,'true','True',1]:continue
   date=data.get('date') or datetime.date.today()
   date=date.isoformat() if hasattr(date,'isoformat') else str(date)
@@ -35,7 +40,8 @@ def read_posts():
   if not slug or slug in {'blog','admin','about-us','our-blogs-2'}:continue
   desc=str(data.get('description') or '').strip()[:280]
   title=str(data.get('title') or '').strip()
-  if not title or not desc:continue
+  if not title or not desc:
+   print('::warning::Skipped',path.name,'- an article needs a title and a short summary');continue
   posts.append(dict(slug=slug,title=title,date=date,author=str(data.get('author') or 'MEGA Engineering Team'),category=str(data.get('category') or 'Engineering Insights'),description=desc,cover=imgsrc(data.get('cover')),body=mt.group(2),content_format=str(data.get('content_format') or 'markdown'),legacy=False))
  return sorted(posts,key=lambda x:x['date'],reverse=True)
 
@@ -115,9 +121,9 @@ def build():
  ls={'@context':'https://schema.org','@type':'CollectionPage','name':'MEGA Engineering Articles','url':CANON+'our-blogs-2/','mainEntity':{'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i+1,'url':CANON+p['slug']+'/'} for i,p in enumerate(allposts)]}}
  content=document('Insights: Engineering, Industry & Company Updates | MEGA Engineering','Technical articles from MEGA Engineering on ethanol plants, biogas and CBG, CO₂ recovery, evaporation, ZLD and industrial EPC projects.',CANON+'our-blogs-2/',listing,ls)
  for key in ['our-blogs-2','blog']:
-  path=ROOT/key;path.mkdir(exist_ok=True);(path/'index.html').write_text(content.replace('https://www.mega.tc/our-blogs-2/',CANON+key+'/') if key=='blog' else content,encoding='utf-8')
+  path=ROOT/key;path.mkdir(exist_ok=True);(path/'index.html').write_text(content,encoding='utf-8')  # /blog/ is a copy; its canonical points to /our-blogs-2/
  # sitemap preview includes all original static paths + new articles
- allpages=[f'/{p.parent.relative_to(ROOT).as_posix()}/' if p.parent!=ROOT else '/' for p in ROOT.rglob('index.html') if not any(x in p.parts for x in ('.git','content','scripts','admin')) and 'http-equiv="refresh"' not in p.read_text(encoding='utf-8',errors='ignore')]
+ allpages=[f'/{p.parent.relative_to(ROOT).as_posix()}/' if p.parent!=ROOT else '/' for p in ROOT.rglob('index.html') if not any(x in p.parts for x in ('.git','content','scripts','admin')) and p.parent.name!='blog' and 'http-equiv="refresh"' not in p.read_text(encoding='utf-8',errors='ignore')]
  allpages=sorted(set(allpages))
  sitemap=lambda base:'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{html.escape(base+slug.lstrip("/"))}</loc></url>\n' for slug in allpages)+'</urlset>\n'
  (ROOT/'sitemap-preview.xml').write_text(sitemap('https://mega-engineering.github.io/NEWMEGA/'),encoding='utf-8')

@@ -27,10 +27,20 @@
   var msgFail = 'We could not send the form. Your email app will open with these details, please press send. You can also write to us:';
   var msgSending = 'Sending your enquiry…';
   var msgOk = 'Thank you. Your enquiry has been sent. Our team will reply soon.';
+  var t0 = Date.now();
   document.querySelectorAll('form.lead').forEach(function (form) {
+    // spam trap: a hidden field people never see; bots fill it in
+    var hp = document.createElement('input');
+    hp.type = 'text'; hp.name = '_honey'; hp.tabIndex = -1; hp.autocomplete = 'off';
+    hp.setAttribute('aria-hidden', 'true');
+    hp.style.cssText = 'position:absolute;width:1px;height:1px;padding:0;margin:-1px;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;opacity:0';
+    form.appendChild(hp);
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
+      if (hp.value || Date.now() - t0 < 2500) {  // bot: filled the trap or submitted instantly
+        form.reset(); var m0 = form.querySelector('.formmsg'); if (m0) m0.innerHTML = msgOk; return;
+      }
       var data = {}, lines = ['MEGA Engineering website enquiry', ''];
       form.querySelectorAll('label').forEach(function (l) {
         var f = l.querySelector('input,select,textarea');

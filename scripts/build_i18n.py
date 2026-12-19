@@ -107,6 +107,22 @@ def unify(html):
         html = re.sub(r'(<footer\b)', CTA_HTML + r'\1', html, count=1)
     if 'class="mx-legal"' not in html:
         html = re.sub(r'(</footer>)', LEGAL_HTML + r'\1', html, count=1)
+    return add_whatsapp(html)
+
+
+# WhatsApp number shown right after the phone number in every "Get in Touch" / contact block
+WA_SVG = ('<svg class="mx-wa-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.2-1.4A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3a8.2 8.2 0 1 1 7 3.8Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3Z"/></svg>')
+WA_HREF = 'https://wa.me/918380006704'
+WA_LINK = f'<a class="mx-wa-link" href="{WA_HREF}" target="_blank" rel="noopener">{WA_SVG}<span>+91 83800 06704</span></a>'
+def add_whatsapp(html):
+    if 'class="mx-wa-link"' in html:
+        return html
+    html = html.replace('<li><a href="tel:+917276011520">+91 72760 11520</a></li>',
+                        '<li><a href="tel:+917276011520">+91 72760 11520</a></li><li>' + WA_LINK.replace('<span>+91', '<span>WhatsApp: +91') + '</li>')
+    html = html.replace('<tr><th scope="row">Phone</th><td><a href="tel:+917276011520">+91 72760 11520</a></td></tr>',
+                        '<tr><th scope="row">Phone</th><td><a href="tel:+917276011520">+91 72760 11520</a></td></tr><tr><th scope="row">WhatsApp</th><td>' + WA_LINK + '</td></tr>')
+    html = html.replace('<div class="mx-help-links"><a href="mailto:sales@mega.tc">sales@mega.tc</a><a href="tel:+917276011520">+91 72760 11520</a></div>',
+                        '<div class="mx-help-links"><a href="mailto:sales@mega.tc">sales@mega.tc</a><a href="tel:+917276011520">+91 72760 11520</a>' + WA_LINK + '</div>')
     return html
 
 

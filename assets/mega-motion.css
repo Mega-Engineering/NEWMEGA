@@ -208,7 +208,7 @@ ol.steps li.mx-in::before{animation:mxPop .6s cubic-bezier(.2,.9,.3,1.4)}
 /* =====================================================================
    Homepage video hero
    ===================================================================== */
-.mx-hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#0c1720 url('/NEWMEGA/assets/hero-poster-drone.jpg') center/cover}
+.mx-hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#0c1720 url('/NEWMEGA/assets/hero-poster-plant.jpg') center/cover}
 .mx-hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
 .mx-hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,12,18,.55) 0%,rgba(6,12,18,.15) 30%,rgba(6,12,18,.35) 60%,rgba(6,12,18,.82) 100%),linear-gradient(90deg,rgba(6,12,18,.55) 0%,rgba(6,12,18,0) 65%)}
 .mx-hero-inner{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;padding:140px 20px 34px}
@@ -875,7 +875,7 @@ html[dir="rtl"] .fe-node:not(.fe-end)::before{right:auto;left:-27px;border-left:
 html[dir="rtl"] .fe-tech-card h3,html[dir="rtl"] .fe-node small{direction:ltr;unicode-bidi:isolate}
 html[dir="rtl"] .fe-tech-card h3{text-align:right}
 
-@media (max-width:700px){.mx-hero{background-image:url('/NEWMEGA/assets/hero-poster-drone-m.jpg')}}
+@media (max-width:700px){.mx-hero{background-image:url('/NEWMEGA/assets/hero-poster-plant-m.jpg')}}
 /* article cover images that carry text: show the whole picture */
 body .hero-art.mx-poster[style*="--hero-img"]{background-size:contain!important;background-color:#fff!important;aspect-ratio:16/9;height:auto!important}
 .vd-seo{padding:56px 0;background:#f5f8fb}
@@ -1309,3 +1309,12 @@ html[dir="rtl"] .ab2-hero::after{background:linear-gradient(270deg,rgba(10,28,46
 .cr-hero .hero-inner{padding:2px 0 6px}
 .cr-hero .mx-career-art img{max-height:200px}
 @media (max-width:900px){.cr-hero .mx-career-art img{max-height:150px}}
+/* round 44: WhatsApp number in contact blocks */
+.mx-wa-link{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.mx-wa-link .mx-wa-ico{flex:0 0 auto;color:#25D366}
+.mx-wa-link:hover span{text-decoration:underline}
+.mx-help-links .mx-wa-link{display:inline-flex}
+.mega-hero-layout .mx-dl-btn{margin-left:0}
+
+/* round 45: new plant video on the home page */
+.mx-hero-note{position:absolute;right:14px;bottom:10px;z-index:2;font-size:11px;letter-spacing:.04em;color:rgba(255,255,255,.7);background:rgba(8,22,36,.35);padding:2px 8px;border-radius:10px;pointer-events:none}
